@@ -1,0 +1,25 @@
+/* MX Cookieless Analytics settings page */
+
+.mxcoan-settings .mxcoan-role {
+  display: inline-block;
+  margin-right: 16px;
+}
+
+.mxcoan-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #e5e7eb;
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.mxcoan-badge-ok {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.mxcoan-badge-warn {
+  background: #fef3c7;
+  color: #92400e;
+}
