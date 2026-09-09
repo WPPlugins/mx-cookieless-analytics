@@ -81,8 +81,6 @@ class Settings {
 
 			<?php if ( 'connected' === $flash ) : ?>
 				<div class="notice notice-success"><p><?php esc_html_e( 'Site connected. Tracking is live, no consent banner needed (MetriXs sets no cookies).', 'mx-cookieless-analytics' ); ?></p></div>
-			<?php elseif ( 'oauth_failed' === $flash ) : ?>
-				<div class="notice notice-error"><p><?php esc_html_e( 'One-click connect did not complete (the request expired or was already used). Please try “Connect with MetriXs” again.', 'mx-cookieless-analytics' ); ?></p></div>
 			<?php elseif ( 'verify_failed' === $flash ) : ?>
 				<div class="notice notice-error"><p><?php esc_html_e( 'Verification failed: MetriXs could not read the challenge token from your site. Check that permalinks are enabled (the REST route /wp-json/mxcoan/v1/challenge must be reachable) and that your site is publicly accessible, then try again.', 'mx-cookieless-analytics' ); ?></p></div>
 			<?php elseif ( 'challenge_failed' === $flash ) : ?>
@@ -95,7 +93,7 @@ class Settings {
 				<?php
 				printf(
 					/* translators: %s: link to the MetriXs dashboard */
-					esc_html__( 'Cookieless, privacy-friendly analytics, hosted in the EU. Easiest setup: click “Connect with MetriXs” below, create your account, and the plugin connects + verifies this site automatically. Prefer manual setup? Create a site in your %s, add the domain below, create a site API key (Settings → Sites → API keys) and paste it here.', 'mx-cookieless-analytics' ),
+					esc_html__( 'Cookieless, privacy-friendly analytics, hosted in the EU. Create a site in your %s, add the domain below, create a site API key (Settings → Sites → API keys) and paste it here.', 'mx-cookieless-analytics' ),
 					'<a href="' . esc_url( $signup_url ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'MetriXs dashboard', 'mx-cookieless-analytics' ) . '</a>'
 				);
 				?>
@@ -192,16 +190,6 @@ class Settings {
 					<span class="mxcoan-badge mxcoan-badge-warn"><?php esc_html_e( 'Not connected', 'mx-cookieless-analytics' ); ?></span>
 					<?php esc_html_e( 'Save your API key first, then connect. This verifies your site with MetriXs automatically (no DNS records needed).', 'mx-cookieless-analytics' ); ?>
 				</p>
-			<?php endif; ?>
-
-			<?php if ( ! $connected ) : ?>
-				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="margin-bottom:6px">
-					<input type="hidden" name="action" value="mxcoan_oauth_start" />
-					<?php wp_nonce_field( 'mxcoan_oauth_start', 'mxcoan_nonce' ); ?>
-					<?php submit_button( __( 'Connect with MetriXs', 'mx-cookieless-analytics' ), 'primary', 'submit', false ); ?>
-				</form>
-				<p class="description"><?php esc_html_e( 'Recommended. Opens MetriXs to create (or open) your account and connects + verifies this site automatically. No API key copying.', 'mx-cookieless-analytics' ); ?></p>
-				<p class="description"><strong><?php esc_html_e( 'Or connect manually with an API key:', 'mx-cookieless-analytics' ); ?></strong></p>
 			<?php endif; ?>
 
 			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
