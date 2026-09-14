@@ -4,7 +4,7 @@ Tags: analytics, privacy, gdpr, cookieless, woocommerce
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.2
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -16,7 +16,7 @@ MX Cookieless Analytics is the official WordPress plugin for the MetriXs Analyti
 
 This plugin adds the MetriXs tracker to your pages and can verify your site automatically (no DNS records needed), straight from your WordPress admin.
 
-**Tracking is opt-in and off by default.** Activating the plugin loads nothing and sends nothing. The tracker only starts after you paste your site API key, click "Connect & verify site", and tracking is enabled in the settings. You can pause it at any time with one click.
+**Tracking is opt-in and off by default.** Activating the plugin loads nothing and sends nothing. The easiest setup: click "Connect with MetriXs" in the plugin settings, create (or open) your account, and the plugin connects and verifies your site automatically. Prefer manual setup? Paste your site API key, click "Connect & verify site", and enable tracking in the settings. You can pause it at any time with one click.
 
 Features:
 
@@ -34,7 +34,7 @@ Features:
 
 Full step-by-step documentation: https://docs.metrixs.eu/features/wordpress/
 
-To get started, create a free account at https://app.metrixs.eu, add your site, create a site API key (Settings → Sites → API keys), and paste it into Settings → MX Cookieless Analytics.
+To get started, install the plugin and click "Connect with MetriXs" under Settings → MX Cookieless Analytics, or create a free account at https://app.metrixs.eu first and connect manually with a site API key (Settings → Sites → API keys).
 
 == External service ==
 
@@ -81,6 +81,10 @@ On MetriXs servers in Germany. No data leaves the EU. MetriXs stores no visitor 
 Yes, there's a "MetriXs URL" field in the settings for self-hosted or custom endpoints.
 
 == Changelog ==
+
+= 1.2.0 =
+* One-click connect: click "Connect with MetriXs" in the plugin settings to create (or open) your MetriXs account and connect + verify your site automatically. No snippet and no API key copying; works on your phone. The manual API-key flow still works unchanged.
+* The dashboard's WordPress onboarding now asks what runs your site and skips the snippet steps for plugin users.
 
 = 1.1.2 =
 * Listing-copy update: the visibility and security audits are now available on the Agency plans as well (Team, Pro, and Agency). No plugin-code changes.
