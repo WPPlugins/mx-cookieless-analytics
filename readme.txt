@@ -4,7 +4,7 @@ Tags: analytics, privacy, gdpr, cookieless, woocommerce
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -79,6 +79,9 @@ On MetriXs servers in Germany. No data leaves the EU. MetriXs stores no visitor 
 = Can I use a different MetriXs URL? =
 
 Yes, there's a "MetriXs URL" field in the settings for self-hosted or custom endpoints.
+
+= 1.2.1 =
+* Updated the bundled tracker script (v1.2.0): custom-event properties that look like personal data (PII) are now removed automatically before they are stored, and property limits (max 30 props, key <= 300 chars, value <= 2000 chars) are enforced. Privacy: MetriXs still stores no personal data.
 
 == Changelog ==
 
