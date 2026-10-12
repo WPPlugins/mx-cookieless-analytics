@@ -1,0 +1,9 @@
+.distignore
+distignore.conf
+.git
+.github
+.wordpress-org
+*.md
+composer.json
+package.json
+phpcs.xml

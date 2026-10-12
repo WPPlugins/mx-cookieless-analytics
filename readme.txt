@@ -4,7 +4,7 @@ Tags: analytics, privacy, gdpr, cookieless, woocommerce
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -22,6 +22,10 @@ Features:
 
 * Pageviews, visitors, visits, bounce rate, visit duration, pages per visit
 * Sources (referrer, UTM, paid-ad click attribution), locations, devices
+* AI referrals panel: see visitors arriving from ChatGPT, Perplexity, Gemini, Copilot and other AI assistants
+* Visibility audits (Team and Pro plans): a GEO-readiness scan (can AI crawlers and assistants read your site?) and a classic SEO scan
+* Security tab: an audit of your site's HTTPS, security-header and cookie posture, plus a live blocked-bots feed
+* MetriXs MCP server: query your analytics read-only from Claude, ChatGPT, Gemini or Copilot
 * Custom events, outbound link clicks, file downloads, 404s
 * WooCommerce revenue tracking (Revenue, AOV, conversion rate, funnel, top products), fired server-side so redirect-based payment methods such as iDEAL are captured
 * Light + dark dashboard, installable as a PWA
@@ -77,6 +81,9 @@ On MetriXs servers in Germany. No data leaves the EU. MetriXs stores no visitor 
 Yes, there's a "MetriXs URL" field in the settings for self-hosted or custom endpoints.
 
 == Changelog ==
+
+= 1.1.1 =
+* Updated the plugin description with the new dashboard features: AI referrals panel, GEO/SEO visibility audits and the security tab (Team and Pro plans), and the read-only MetriXs MCP server for AI assistants. No plugin-code changes.
 
 = 1.1.0 =
 * Renamed internal prefixes, namespaces, options, and REST routes from `mxs` to `mxcoan` (longer, more unique prefix) at the request of the plugin review team.
