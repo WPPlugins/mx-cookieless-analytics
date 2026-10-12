@@ -3,7 +3,7 @@
  * Plugin Name:       MX Cookieless Analytics
  * Plugin URI:        https://metrixs.eu
  * Description:       Cookieless, privacy-friendly web analytics for WordPress. Opt-in tracking (off until you connect), GDPR-friendly, EU-hosted. Includes WooCommerce revenue tracking.
- * Version:           1.1.1
+ * Version:           1.2.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            davidmetrixs
@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'MXCOAN_VERSION', '1.1.1' );
+define( 'MXCOAN_VERSION', '1.2.0' );
 // Tracker script version — MUST match TRACKER_VERSION in @metrixs/types
 // (cache-bust key; bump together with a tracker release).
 define( 'MXCOAN_TRACKER_VERSION', '1.1.0' );
@@ -43,6 +43,8 @@ function mxcoan_default_settings() {
 		'woocommerce'       => false,
 		'connected'         => false,
 		'challenge'         => '',
+		'oauth_state'       => '',
+		'oauth_expires'     => 0,
 		'exclude_logged_in' => false,
 	);
 }
@@ -108,6 +110,14 @@ function mxcoan_sanitize_settings( $input ) {
 	$connect = is_bool( $input['connected'] ?? null ) ? $input['connected'] : $stored['connected'];
 	$challenged = is_string( $input['challenge'] ?? null ) ? preg_replace( '/[^0-9a-f]/', '', $input['challenge'] ) : $stored['challenge'];
 
+	// One-click connect (Phase 1) state — carried through like connected/
+	// challenge above: this sanitizer runs on EVERY update_option() of the
+	// registered setting, including the programmatic writes from the connect
+	// flow. Dropping these keys here made every handshake fail with
+	// "the request expired or was already used".
+	$oauth_state  = isset( $input['oauth_state'] ) ? preg_replace( '/[^A-Za-z0-9]/', '', (string) $input['oauth_state'] ) : $stored['oauth_state'];
+	$oauth_expires = isset( $input['oauth_expires'] ) ? (int) $input['oauth_expires'] : (int) $stored['oauth_expires'];
+
 	return array(
 		'domain'            => $domain,
 		'api_key'           => $api_key,
@@ -118,6 +128,8 @@ function mxcoan_sanitize_settings( $input ) {
 		'exclude_logged_in' => ! empty( $input['exclude_logged_in'] ),
 		'connected'         => $connect,
 		'challenge'         => $challenged,
+		'oauth_state'       => $oauth_state,
+		'oauth_expires'     => $oauth_expires,
 	);
 }
 
