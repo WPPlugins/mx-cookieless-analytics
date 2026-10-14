@@ -4,7 +4,7 @@ Tags: analytics, privacy, gdpr, cookieless, woocommerce
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.2
+Stable tag: 1.2.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -78,10 +78,6 @@ Yes. Exclude all logged-in visitors, or pick specific roles (administrators are 
 
 On MetriXs servers in Germany. No data leaves the EU. MetriXs stores no visitor IPs and no persistent identifiers; see https://metrixs.eu/security and https://metrixs.eu/data-policy.
 
-= Can I use a different MetriXs URL? =
-
-Yes, there's a "MetriXs URL" field in the settings for self-hosted or custom endpoints.
-
 == Screenshots ==
 
 1. Dashboard overview: visitors, pageviews, revenue and conversion rate with previous-period comparison
@@ -90,6 +86,9 @@ Yes, there's a "MetriXs URL" field in the settings for self-hosted or custom end
 4. Security tab: HTTPS/security-header audit and a live blocked-bots feed
 
 == Changelog ==
+
+= 1.2.3 =
+* Listing update: removed an FAQ that implied self-hosting is available (it is not). No plugin-code changes.
 
 = 1.2.2 =
 * Listing update: new banner, icon and dashboard screenshots on WordPress.org, refreshed description. No plugin-code changes.
