@@ -3,7 +3,7 @@
  * Plugin Name:       MX Cookieless Analytics
  * Plugin URI:        https://metrixs.eu
  * Description:       Cookieless, privacy-friendly web analytics for WordPress. Opt-in tracking (off until you connect), GDPR-friendly, EU-hosted. Includes WooCommerce revenue tracking.
- * Version:           1.2.3
+ * Version:           1.2.4
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            davidmetrixs
@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'MXCOAN_VERSION', '1.2.3' );
+define( 'MXCOAN_VERSION', '1.2.4' );
 // Tracker script version — MUST match TRACKER_VERSION in @metrixs/types
 // (cache-bust key; bump together with a tracker release).
 define( 'MXCOAN_TRACKER_VERSION', '1.2.0' );
