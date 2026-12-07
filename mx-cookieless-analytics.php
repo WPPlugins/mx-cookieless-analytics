@@ -15,10 +15,10 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'MXCOAN_VERSION', '1.2.4' );
+define( 'MXCOAN_VERSION', '1.2.5' );
 // Tracker script version — MUST match TRACKER_VERSION in @metrixs/types
 // (cache-bust key; bump together with a tracker release).
-define( 'MXCOAN_TRACKER_VERSION', '1.2.0' );
+define( 'MXCOAN_TRACKER_VERSION', '1.2.1' );
 define( 'MXCOAN_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'MXCOAN_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 

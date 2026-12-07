@@ -4,7 +4,7 @@ Tags: analytics, privacy, gdpr, cookieless, woocommerce
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.4
+Stable tag: 1.2.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -87,6 +87,9 @@ On MetriXs servers in Germany. No data leaves the EU. MetriXs stores no visitor 
 4. Security tab: HTTPS/security-header audit and a live blocked-bots feed
 
 == Changelog ==
+
+= 1.2.5 =
+* Updated the bundled tracker script (v1.2.1): sites with heavy VPN/proxy or in-app browser traffic now resolve more visitor countries. No plugin-code changes beyond the tracker cache-bust.
 
 = 1.2.4 =
 * Listing-copy update: user-defined conversion funnels joined the dashboard (Funnels tab): any sequence of pages and events, sequential, flexible or strict, with per-step drop-off and previous-period comparison (Basic, Team, Pro, and Agency plans). No plugin-code changes.
