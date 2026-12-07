@@ -4,7 +4,7 @@ Tags: analytics, privacy, gdpr, cookieless, woocommerce
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.1
+Stable tag: 1.2.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,9 @@ Cookieless, privacy-friendly web analytics. EU-hosted, GDPR-friendly, no consent
 
 == Description ==
 
-MX Cookieless Analytics is the official WordPress plugin for the MetriXs Analytics service (https://metrixs.eu). MetriXs is simple, privacy-friendly web analytics that sets no cookies and needs no consent banner in the EU. Visitor IPs are never stored; identifiers rotate daily, so MetriXs can't track visitors across days.
+Cookieless, privacy-friendly web analytics for WordPress. No consent banner, GDPR-friendly, EU-hosted. WooCommerce revenue, AI referrals, GEO audits.
+
+MetriXs (https://metrixs.eu) is simple, privacy-friendly web analytics that sets no cookies and needs no consent banner in the EU. Visitor IPs are never stored; identifiers rotate daily, so MetriXs can't track visitors across days.
 
 This plugin adds the MetriXs tracker to your pages and can verify your site automatically (no DNS records needed), straight from your WordPress admin.
 
@@ -26,6 +28,7 @@ Features:
 * Visibility audits (Team, Pro, and Agency plans): a GEO-readiness scan (can AI crawlers and assistants read your site?) and a classic SEO scan
 * Security tab: an audit of your site's HTTPS, security-header and cookie posture, plus a live blocked-bots feed
 * MetriXs MCP server: query your analytics read-only from Claude, ChatGPT, Gemini or Copilot
+* Custom conversion funnels (Basic, Team, Pro, and Agency plans): build any funnel from pages and events, sequential, flexible or strict, with per-step drop-off and previous-period comparison
 * Custom events, outbound link clicks, file downloads, 404s
 * WooCommerce revenue tracking (Revenue, AOV, conversion rate, funnel, top products), fired server-side so redirect-based payment methods such as iDEAL are captured
 * Light + dark dashboard, installable as a PWA
@@ -76,14 +79,29 @@ Yes. Exclude all logged-in visitors, or pick specific roles (administrators are 
 
 On MetriXs servers in Germany. No data leaves the EU. MetriXs stores no visitor IPs and no persistent identifiers; see https://metrixs.eu/security and https://metrixs.eu/data-policy.
 
-= Can I use a different MetriXs URL? =
+== Screenshots ==
 
-Yes, there's a "MetriXs URL" field in the settings for self-hosted or custom endpoints.
+1. Dashboard overview: visitors, pageviews, revenue and conversion rate with previous-period comparison
+2. WooCommerce commerce tab: conversion funnel, top products and revenue
+3. AI referrals panel: visitors from ChatGPT, Copilot, Gemini and other AI assistants
+4. Security tab: HTTPS/security-header audit and a live blocked-bots feed
+
+== Changelog ==
+
+= 1.2.5 =
+* Updated the bundled tracker script (v1.2.1): sites with heavy VPN/proxy or in-app browser traffic now resolve more visitor countries. No plugin-code changes beyond the tracker cache-bust.
+
+= 1.2.4 =
+* Listing-copy update: user-defined conversion funnels joined the dashboard (Funnels tab): any sequence of pages and events, sequential, flexible or strict, with per-step drop-off and previous-period comparison (Basic, Team, Pro, and Agency plans). No plugin-code changes.
+
+= 1.2.3 =
+* Listing update: removed an FAQ that implied self-hosting is available (it is not). No plugin-code changes.
+
+= 1.2.2 =
+* Listing update: new banner, icon and dashboard screenshots on WordPress.org, refreshed description. No plugin-code changes.
 
 = 1.2.1 =
 * Updated the bundled tracker script (v1.2.0): custom-event properties that look like personal data (PII) are now removed automatically before they are stored, and property limits (max 30 props, key <= 300 chars, value <= 2000 chars) are enforced. Privacy: MetriXs still stores no personal data.
-
-== Changelog ==
 
 = 1.2.0 =
 * One-click connect: click "Connect with MetriXs" in the plugin settings to create (or open) your MetriXs account and connect + verify your site automatically. No snippet and no API key copying; works on your phone. The manual API-key flow still works unchanged.
